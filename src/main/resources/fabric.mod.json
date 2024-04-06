@@ -7,6 +7,9 @@
   "authors": ["LittleChaSiu"],
   "license": "MIT",
   "icon": "assets/littlechasiu/ctm/static/assets/logo.png",
+  "contact": {
+  	"homepage": "http://localhost:3876"
+  }
   "environment": "*",
   "entrypoints": {
     "main": [
