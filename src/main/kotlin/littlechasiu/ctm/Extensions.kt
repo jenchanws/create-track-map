@@ -1,13 +1,13 @@
 package littlechasiu.ctm
 
-import com.simibubi.create.content.trains.entity.Carriage
-import com.simibubi.create.content.trains.entity.Train
-import com.simibubi.create.content.trains.entity.TravellingPoint
-import com.simibubi.create.content.trains.graph.TrackEdge
-import com.simibubi.create.content.trains.graph.TrackNode
-import com.simibubi.create.content.trains.graph.TrackNodeLocation
+import com.zurrtum.create.catnip.data.Couple
+import com.zurrtum.create.content.trains.entity.Carriage
+import com.zurrtum.create.content.trains.entity.Train
+import com.zurrtum.create.content.trains.entity.TravellingPoint
+import com.zurrtum.create.content.trains.graph.TrackEdge
+import com.zurrtum.create.content.trains.graph.TrackNode
+import com.zurrtum.create.content.trains.graph.TrackNodeLocation
 import littlechasiu.ctm.model.*
-import net.createmod.catnip.data.Couple
 import net.minecraft.resources.ResourceKey
 import net.minecraft.world.level.Level
 import net.minecraft.world.phys.Vec3
@@ -85,3 +85,4 @@ val Train.sendable
       backwards = speed < 0,
       stopped = speed == 0.0,
     )
+

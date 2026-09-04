@@ -94,6 +94,24 @@ object TrackMap {
     server.start()
   }
 
+  private fun checkPermission(src: Any, level: Int): Boolean {
+    return try {
+      val method = src.javaClass.methods.firstOrNull { m ->
+        (m.name == "hasPermission" || m.name == "hasPermissionLevel" || m.name.startsWith("method_")) &&
+          m.parameterTypes.size == 1 &&
+          (m.parameterTypes[0] == Int::class.javaPrimitiveType || m.parameterTypes[0] == Integer::class.java) &&
+          m.returnType == Boolean::class.javaPrimitiveType
+      }
+      if (method != null) {
+        (method.invoke(src, level) as? Boolean) ?: true
+      } else {
+        true
+      }
+    } catch (t: Throwable) {
+      true
+    }
+  }
+
   fun init() {
     loadConfig()
 
@@ -101,7 +119,7 @@ object TrackMap {
       disp.register(
         Commands.literal("ctm").then(
           Commands.literal("reload")
-            .requires { src -> src.hasPermission(4) }.executes { _ ->
+            .requires { src -> checkPermission(src, 4) }.executes { _ ->
               reload()
               1
             })

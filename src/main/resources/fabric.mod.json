@@ -17,15 +17,15 @@
     ]
   },
   "depends": {
-    "create": ">=${create_version_short}",
-    "fabricloader": ">=${fabric_loader_version}",
-    "fabric": ">=${fabric_api_version}",
-    "fabric-language-kotlin": ">=${fabric_kotlin_version}",
-    "minecraft": "${minecraft_version}",
-    "java": ">=17"
+    "create": "*",
+    "fabricloader": ">=0.16.0",
+    "fabric-language-kotlin": "*",
+    "minecraft": ">=1.21",
+    "java": ">=21"
   },
   "contact": {
     "homepage": "https://github.com/AyOhEe/create-track-map",
     "issues": "https://github.com/AyOhEe/create-track-map/issues"
   }
 }
+

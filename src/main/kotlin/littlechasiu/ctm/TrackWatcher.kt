@@ -1,15 +1,15 @@
 package littlechasiu.ctm
 
-import com.simibubi.create.Create
-import com.simibubi.create.content.trains.entity.Train
-import com.simibubi.create.content.trains.graph.TrackEdge
-import com.simibubi.create.content.trains.graph.TrackGraph
-import com.simibubi.create.content.trains.graph.TrackNode
-import com.simibubi.create.content.trains.signal.SignalBlock.SignalType
-import com.simibubi.create.content.trains.signal.SignalBlockEntity.SignalState
-import com.simibubi.create.content.trains.signal.SignalBoundary
-import com.simibubi.create.content.trains.signal.SignalEdgeGroup
-import com.simibubi.create.content.trains.station.GlobalStation
+import com.zurrtum.create.Create
+import com.zurrtum.create.content.trains.entity.Train
+import com.zurrtum.create.content.trains.graph.TrackEdge
+import com.zurrtum.create.content.trains.graph.TrackGraph
+import com.zurrtum.create.content.trains.graph.TrackNode
+import com.zurrtum.create.content.trains.signal.SignalBlock.SignalType
+import com.zurrtum.create.content.trains.signal.SignalBlockEntity.SignalState
+import com.zurrtum.create.content.trains.signal.SignalBoundary
+import com.zurrtum.create.content.trains.signal.SignalEdgeGroup
+import com.zurrtum.create.content.trains.station.GlobalStation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -235,7 +235,7 @@ class TrackWatcher() {
 
     RR.trackNetworks.forEach { (_, net) ->
       // Track topology
-      val netNodes = net.nodes.map { net.locateNode(it) }
+      val netNodes = net.nodes.values
       val netEdges = netNodes.map { net.getConnectionsFrom(it) }
         .flatMap { it.values }
       thisNodes.addAll(netNodes)
@@ -320,7 +320,9 @@ class TrackWatcher() {
               ).second
             )
 
-            segments.windowed(2).zip(signals).forEach { (segs, sig) ->
+            segments.windowed(2).zip(signals).forEach { pair ->
+              val segs = pair.first
+              val sig = pair.second
               val leftSeg = segs[0]
               val rightSeg = segs[1]
 
@@ -347,3 +349,4 @@ class TrackWatcher() {
     trainChannel.send(trainStatus)
   }
 }
+

@@ -1,8 +1,8 @@
 package littlechasiu.ctm
 
-import com.simibubi.create.content.trains.graph.TrackEdge
-import com.simibubi.create.content.trains.signal.TrackEdgePoint
-import com.simibubi.create.content.trains.track.BezierConnection
+import com.zurrtum.create.content.trains.graph.TrackEdge
+import com.zurrtum.create.content.trains.signal.TrackEdgePoint
+import com.zurrtum.create.content.trains.track.BezierConnection
 import littlechasiu.ctm.model.Edge
 import net.minecraft.world.phys.Vec3
 import kotlin.math.atan2
@@ -125,3 +125,4 @@ fun TrackEdgePoint.angleOn(edge: TrackEdge): Double {
   val vec = edge.directionAt(basePos)
   return if (isPrimary(edge.node1)) vec.angle + 180 else vec.angle
 }
+

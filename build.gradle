@@ -1,15 +1,15 @@
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.3.0'
-    id 'org.jetbrains.kotlin.plugin.serialization' version '2.3.0'
-    id 'fabric-loom' version '1.10-SNAPSHOT'
-    id 'com.github.johnrengelman.shadow' version "7.1.2"
+    id 'org.jetbrains.kotlin.jvm' version '2.1.0'
+    id 'org.jetbrains.kotlin.plugin.serialization' version '2.1.0'
+    id 'fabric-loom' version '1.15-SNAPSHOT'
+    id 'com.gradleup.shadow' version '8.3.5'
     id 'maven-publish'
 }
 
 var mod_version = project.mod_version
 var minecraft_version = project.minecraft_version
 var maven_group = project.maven_group
-var archives_base_name = project.archivesBaseName
+var archives_base_name = project.archives_base_name
 var create_version_short = project.create_version_short
 
 version = mod_version
@@ -22,20 +22,24 @@ base {
 }
 
 repositories {
-    //mavenCentral()
-    maven { url = "https://maven.jamieswhiteshirt.com/libs-release" } // Reach Entity Attributes
-    maven { url = "https://mvn.devos.one/releases" } // Porting Lib releases
-    maven { url = "https://mvn.devos.one/snapshots" } // Create and several dependencies
-    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven" } // Forge Config API Port
-
-    maven { url = "https://www.cursemaven.com" }  // Forge Config API Port
-    maven { url = "https://maven.createmod.net/" } // Ponder, Flywheel
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+    maven { url = "https://maven.jamieswhiteshirt.com/libs-release" }
+    maven { url = "https://mvn.devos.one/releases" }
+    maven { url = "https://mvn.devos.one/snapshots" }
+    maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven" }
+    maven { url = "https://www.cursemaven.com" }
+    maven { url = "https://maven.createmod.net/" }
 }
 
 var fabric_loader_version = project.fabric_loader_version
 var fabric_api_version = project.fabric_api_version
 var fabric_kotlin_version = project.fabric_kotlin_version
-var create_version = project.create_version
+var create_fly_version = project.create_fly_version
 var ktor_version = project.ktor_version
 var kotlin_json_version = project.kotlin_json_version
 var kotlin_css_version = project.kotlin_css_version
@@ -48,7 +52,7 @@ dependencies {
     modImplementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
     modImplementation("net.fabricmc:fabric-language-kotlin:$fabric_kotlin_version")
 
-    modImplementation("com.simibubi.create:create-fabric-$minecraft_version:$create_version")
+    modImplementation("maven.modrinth:create-fly:$create_fly_version")
 
     shadow("io.ktor:ktor-server-core-jvm:$ktor_version")
     shadow("io.ktor:ktor-server-cio-jvm:$ktor_version")
@@ -64,7 +68,7 @@ dependencies {
     modRuntimeOnly("org.jetbrains.kotlin-wrappers:kotlin-css:$kotlin_css_version")
 }
 
-var targetJavaVersion = 17
+var targetJavaVersion = 21
 
 processResources {
     inputs.property "version", project.version
@@ -81,16 +85,15 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 17
+    it.options.release = targetJavaVersion
     options.encoding = "UTF-8"
-    options.release.set(targetJavaVersion)
 }
 
 java {
     withSourcesJar()
 
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 
     var javaVersion = JavaVersion.toVersion(targetJavaVersion)
     if (JavaVersion.current() < javaVersion) {
@@ -99,7 +102,9 @@ java {
 }
 
 compileKotlin {
-    kotlinOptions.jvmTarget = targetJavaVersion.toString()
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21
+    }
 }
 
 shadowJar {
@@ -127,5 +132,5 @@ remapJar {
 
     dependsOn(shadowJar)
     mustRunAfter(shadowJar)
-    input.set(shadowJar.archivePath)
-}
+    inputFile.set(shadowJar.archiveFile)
+}
